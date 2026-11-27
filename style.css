@@ -1,0 +1,275 @@
+/* 全域樣式與字型設定 */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, monospace;
+  
+  /* 預設淺色布景 (Light Theme) */
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.95);
+  --bg-input: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --primary-accent: #2563eb;
+  --primary-accent-hover: #1d4ed8;
+  --badge-bg: #eff6ff;
+  --badge-text: #1d4ed8;
+  --hero-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  --hero-text: #ffffff;
+  --iframe-border: #cbd5e1;
+}
+
+/* 深色布景 (Dark Theme) */
+[data-theme="dark"] {
+  --bg-primary: #0b0f19;
+  --bg-secondary: #111827;
+  --bg-card: rgba(31, 41, 55, 0.85);
+  --bg-input: #1f2937;
+  --text-primary: #f9fafb;
+  --text-secondary: #e5e7eb;
+  --text-muted: #9ca3af;
+  --border-color: #374151;
+  --primary-accent: #38bdf8;
+  --primary-accent-hover: #0ea5e9;
+  --badge-bg: rgba(56, 189, 248, 0.15);
+  --badge-text: #7dd3fc;
+  --hero-bg: linear-gradient(135deg, #030712 0%, #111827 100%);
+  --hero-text: #ffffff;
+  --iframe-border: #374151;
+}
+
+/* 綠色布景 (Green Theme - 翡翠森林) */
+[data-theme="green"] {
+  --bg-primary: #052017;
+  --bg-secondary: #064e3b;
+  --bg-card: rgba(6, 78, 59, 0.85);
+  --bg-input: #065f46;
+  --text-primary: #f0fdf4;
+  --text-secondary: #dcfce7;
+  --text-muted: #86efac;
+  --border-color: #047857;
+  --primary-accent: #34d399;
+  --primary-accent-hover: #10b981;
+  --badge-bg: rgba(52, 211, 153, 0.2);
+  --badge-text: #a7f3d0;
+  --hero-bg: linear-gradient(135deg, #022c22 0%, #064e3b 100%);
+  --hero-text: #f0fdf4;
+  --iframe-border: #059669;
+}
+
+/* 藍色布景 (Blue Theme - 蔚藍海洋) */
+[data-theme="blue"] {
+  --bg-primary: #08172c;
+  --bg-secondary: #0f2c4d;
+  --bg-card: rgba(15, 44, 77, 0.85);
+  --bg-input: #163e69;
+  --text-primary: #f0f9ff;
+  --text-secondary: #e0f2fe;
+  --text-muted: #7dd3fc;
+  --border-color: #1e4d7d;
+  --primary-accent: #38bdf8;
+  --primary-accent-hover: #0284c7;
+  --badge-bg: rgba(56, 189, 248, 0.2);
+  --badge-text: #bae6fd;
+  --hero-bg: linear-gradient(135deg, #061527 0%, #0c2744 100%);
+  --hero-text: #f0f9ff;
+  --iframe-border: #1e4976;
+}
+
+/* 字型大小動態階層 */
+html[data-font-size="medium"] {
+  font-size: 16px;
+}
+
+html[data-font-size="large"] {
+  font-size: 18px;
+}
+
+html[data-font-size="xlarge"] {
+  font-size: 20px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+code, pre, .font-mono {
+  font-family: var(--font-mono);
+}
+
+/* 套用主題的卡片與面板 */
+.theme-panel {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.theme-card {
+  background-color: var(--bg-secondary);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.theme-text-muted {
+  color: var(--text-muted);
+}
+
+.theme-input {
+  background-color: var(--bg-input);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+/* 玻璃擬態 */
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+}
+
+/* 門禁模糊保護 */
+.blurred-content {
+  filter: blur(16px);
+  pointer-events: none;
+  user-select: none;
+  transition: filter 0.3s ease;
+}
+
+/* 導覽標籤切換效果 */
+.nav-tab-btn {
+  position: relative;
+  transition: all 0.2s ease;
+  color: var(--text-muted);
+}
+
+.nav-tab-btn:hover {
+  color: var(--text-primary);
+}
+
+.nav-tab-btn.active {
+  color: var(--primary-accent) !important;
+  font-weight: 700;
+}
+
+.nav-tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--primary-accent);
+  border-radius: 9999px;
+}
+
+/* 控制列按鈕 */
+.ctrl-pill-btn {
+  padding: 0.25rem 0.65rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ctrl-pill-btn:hover {
+  border-color: var(--primary-accent);
+  color: var(--primary-accent);
+}
+
+.ctrl-pill-btn.active {
+  background-color: var(--primary-accent);
+  color: #ffffff !important;
+  border-color: var(--primary-accent);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* 提示詞卡片互動特效 */
+.prompt-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.prompt-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.15);
+  border-color: var(--primary-accent);
+}
+
+/* 嵌入 iframe 容器 */
+.mirrored-iframe-container {
+  width: 100%;
+  height: calc(100vh - 180px);
+  min-height: 720px;
+  border: 1px solid var(--iframe-border);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background-color: #ffffff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.mirrored-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* 浮動提示 Toast */
+#toast-box {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+
+.toast-item {
+  pointer-events: auto;
+  animation: slideInUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 自訂捲軸 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
