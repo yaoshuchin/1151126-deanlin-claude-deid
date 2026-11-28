@@ -212,8 +212,8 @@ code, pre, .font-mono {
 /* 嵌入 iframe 容器 */
 .mirrored-iframe-container {
   width: 100%;
-  height: calc(100vh - 180px);
-  min-height: 720px;
+  height: 1450px;
+  min-height: 1100px;
   border: 1px solid var(--iframe-border);
   border-radius: 1.25rem;
   overflow: hidden;
